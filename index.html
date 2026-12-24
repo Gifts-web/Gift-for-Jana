@@ -428,7 +428,7 @@
       <div class="text-center px-6 mb-10 sm:mb-12">
         <h2 class="font-cursive text-5xl sm:text-7xl text-[#f8f1e5]">Memories of the Year</h2>
         <p class="mt-2 text-xs sm:text-sm tracking-[0.22em] uppercase text-[#e6d5b8]/65">
-          Tap any Polaroid to add your own photo
+          Swipe or use arrows to browse memories
         </p>
       </div>
 
@@ -706,11 +706,8 @@
         const card = document.createElement('div');
         card.className = 'polaroid select-none';
         card.innerHTML = `
-          <div class="polaroid-photo-wrap" data-month="${m.key}" style="background: ${m.gradient};">
+          <div class="polaroid-photo-wrap cursor-default" data-month="${m.key}" style="background: ${m.gradient};">
             <img src="${photoUrl}" alt="${m.key}" class="w-full h-full object-cover" />
-            <div class="photo-overlay opacity-0 transition-opacity duration-300 absolute inset-0 bg-black/45 flex items-center justify-center">
-              <span class="text-[11px] tracking-[0.18em] uppercase text-[#f8f1e5] border border-[#f8f1e5]/50 px-3 py-1.5 rounded-full">Change Photo</span>
-            </div>
           </div>
           <div class="h-5"></div>
         `;
@@ -724,10 +721,6 @@
           }
         }, { once: false });
 
-        card.querySelector('.polaroid-photo-wrap').addEventListener('click', () => {
-          activeMonthForUpload = m.key;
-          document.getElementById('polaroid-file-input').click();
-        });
         track.appendChild(card);
 
         const dot = document.createElement('button');
